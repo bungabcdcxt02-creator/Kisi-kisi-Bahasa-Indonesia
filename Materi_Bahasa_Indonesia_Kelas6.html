@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Bahasa Indonesia Kelas 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #fdf8f0;
+    --cream: #f5ede0;
+    --gold: #b8860b;
+    --gold-light: #d4a420;
+    --gold-pale: #f0e0a0;
+    --red: #8b1a1a;
+    --blue: #1a3a5c;
+    --green: #1a4a2a;
+    --teal: #1a4a4a;
+    --purple: #3a1a5c;
+    --rust: #7a2a0a;
+    --border: #c8a060;
+    --shadow: rgba(26,18,8,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(184,134,11,0.04) 10px, rgba(184,134,11,0.04) 20px);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+  .header-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s ease forwards;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--paper);
+    line-height: 1.1;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+  header h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  .header-sub {
+    font-size: 0.95rem;
+    color: rgba(253,248,240,0.6);
+    margin-top: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s ease forwards;
+  }
+  .header-meta {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.45s ease forwards;
+  }
+  .meta-pill {
+    background: rgba(184,134,11,0.15);
+    border: 1px solid rgba(184,134,11,0.35);
+    color: var(--gold-pale);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--ink);
+    border-top: 1px solid rgba(184,134,11,0.2);
+    padding: 0 1.5rem;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(253,248,240,0.45);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-btn::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold); transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .nav-btn:hover { color: var(--gold-pale); }
+  .nav-btn.active { color: var(--gold); }
+  .nav-btn.active::after { transform: scaleX(1); }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* TOPIC SECTION */
+  .topic-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .topic-section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* TOPIC HEADER */
+  .topic-header {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    margin-bottom: 2rem; padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .topic-number {
+    flex-shrink: 0;
+    width: 3rem; height: 3rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+  .topic-title-block {}
+  .topic-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700; line-height: 1.2;
+  }
+
+  /* CONTENT BLOCKS */
+  .section-block {
+    margin-bottom: 2rem;
+    background: white;
+    border-radius: 4px;
+    border: 1px solid #e8dcc8;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .section-block-header {
+    padding: 0.8rem 1.2rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 600;
+    cursor: pointer; user-select: none;
+    transition: background 0.2s;
+  }
+  .section-block-header:hover { filter: brightness(0.97); }
+  .section-block-body {
+    padding: 1.2rem 1.4rem;
+    border-top: 1px solid rgba(200,160,96,0.3);
+  }
+  .toggle-icon {
+    margin-left: auto; font-size: 0.9rem;
+    transition: transform 0.25s;
+  }
+  .collapsed .toggle-icon { transform: rotate(-90deg); }
+  .collapsed .section-block-body { display: none; }
+
+  /* TEXT STYLES */
+  p { font-size: 0.97rem; line-height: 1.75; margin-bottom: 0.8rem; }
+  p:last-child { margin-bottom: 0; }
+
+  ul, ol { padding-left: 1.5rem; margin-bottom: 0.8rem; }
+  li { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.35rem; }
+
+  strong { font-weight: 600; }
+  em { font-style: italic; color: var(--rust); }
+
+  /* DEFINITION BOX */
+  .def-box {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 0.9rem 1.1rem;
+    margin: 0.8rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .def-box .def-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .def-box p { margin: 0; font-size: 0.93rem; }
+
+  /* EXAMPLE BOX */
+  .example-box {
+    background: #fffdf5;
+    border: 1px dashed var(--gold);
+    border-radius: 4px;
+    padding: 0.9rem 1.1rem;
+    margin: 0.8rem 0;
+    font-style: italic;
+  }
+  .example-box .ex-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    font-style: normal; margin-bottom: 0.4rem;
+  }
+  .example-box p { margin: 0; font-size: 0.93rem; color: #3a2a0a; }
+
+  /* TABLE */
+  .styled-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9rem; margin: 0.8rem 0;
+  }
+  .styled-table th {
+    background: var(--ink); color: var(--gold-pale);
+    padding: 0.6rem 0.9rem; text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 600;
+  }
+  .styled-table td {
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid #e8dcc8;
+    vertical-align: top; line-height: 1.6;
+  }
+  .styled-table tr:nth-child(even) td { background: var(--cream); }
+  .styled-table tr:last-child td { border-bottom: none; }
+
+  /* STRUCTURE BOX */
+  .structure-list {
+    counter-reset: struct;
+    list-style: none; padding: 0;
+  }
+  .structure-list li {
+    counter-increment: struct;
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #e8dcc8;
+  }
+  .structure-list li:last-child { border-bottom: none; }
+  .structure-list li::before {
+    content: counter(struct);
+    flex-shrink: 0;
+    width: 1.6rem; height: 1.6rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gold); color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 600;
+    border-radius: 50%;
+  }
+  .struct-name { font-weight: 600; font-size: 0.95rem; }
+  .struct-desc { font-size: 0.88rem; color: #5a4a2a; margin-top: 0.15rem; }
+
+  /* TIP BOX */
+  .tip-box {
+    background: #f0f8e8;
+    border: 1px solid #8aad5a;
+    border-radius: 4px; padding: 0.8rem 1.1rem; margin: 0.8rem 0;
+    display: flex; gap: 0.7rem; align-items: flex-start;
+  }
+  .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .tip-box p { margin: 0; font-size: 0.9rem; color: #2a4a0a; }
+
+  /* WARNING BOX */
+  .warn-box {
+    background: #fff4e8;
+    border: 1px solid #d4882a;
+    border-radius: 4px; padding: 0.8rem 1.1rem; margin: 0.8rem 0;
+    display: flex; gap: 0.7rem; align-items: flex-start;
+  }
+  .warn-box p { margin: 0; font-size: 0.9rem; color: #5a2a0a; }
+
+  /* INDICATOR TAGS */
+  .indicator-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;
+  }
+  .ind-tag {
+    background: var(--ink); color: var(--gold-pale);
+    padding: 0.25rem 0.7rem; border-radius: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.08em;
+  }
+
+  /* COLOR THEMES per topic */
+  .t-merah .topic-number, .t-merah .topic-label { color: var(--red); }
+  .t-merah .section-block-header { background: #fcf0f0; color: var(--red); }
+  .t-merah .section-block-header:hover { background: #f8e0e0; }
+  
+  .t-biru .topic-number, .t-biru .topic-label { color: var(--blue); }
+  .t-biru .section-block-header { background: #f0f4fc; color: var(--blue); }
+  .t-biru .section-block-header:hover { background: #e0ecf8; }
+
+  .t-hijau .topic-number, .t-hijau .topic-label { color: var(--green); }
+  .t-hijau .section-block-header { background: #f0f8f0; color: var(--green); }
+  .t-hijau .section-block-header:hover { background: #e0f0e0; }
+
+  .t-teal .topic-number, .t-teal .topic-label { color: var(--teal); }
+  .t-teal .section-block-header { background: #f0f8f8; color: var(--teal); }
+
+  .t-ungu .topic-number, .t-ungu .topic-label { color: var(--purple); }
+  .t-ungu .section-block-header { background: #f4f0f8; color: var(--purple); }
+
+  .t-emas .topic-number, .t-emas .topic-label { color: var(--gold); }
+  .t-emas .section-block-header { background: #faf4e0; color: var(--rust); }
+
+  /* COMPARISON GRID */
+  .compare-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0.8rem 0;
+  }
+  .compare-card {
+    border: 1px solid #e0d0b0; border-radius: 4px; overflow: hidden;
+  }
+  .compare-card-head {
+    padding: 0.5rem 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 600; background: var(--ink); color: var(--gold-pale);
+  }
+  .compare-card-body { padding: 0.8rem; font-size: 0.88rem; }
+  .compare-card-body li { margin-bottom: 0.3rem; font-size: 0.88rem; }
+
+  /* VERSE BOX */
+  .verse-box {
+    background: var(--cream);
+    border: 1px solid #c8b080;
+    border-radius: 4px;
+    padding: 1rem 1.4rem;
+    margin: 0.8rem 0;
+    font-style: italic;
+    line-height: 2;
+  }
+  .verse-box .verse-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.15em;
+    text-transform: uppercase; font-style: normal;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .verse-line { display: block; font-size: 0.93rem; color: var(--ink); }
+
+  /* HOME overview */
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .overview-card {
+    background: white; border: 1px solid #e0d0b0;
+    border-radius: 4px; padding: 1.2rem;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; gap: 0.9rem; align-items: flex-start;
+  }
+  .overview-card:hover {
+    border-color: var(--gold); box-shadow: 0 4px 16px var(--shadow);
+    transform: translateY(-2px);
+  }
+  .ov-num {
+    flex-shrink: 0; width: 2.2rem; height: 2.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    font-weight: 700; border: 1.5px solid currentColor; border-radius: 50%;
+  }
+  .ov-info h3 {
+    font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.2rem;
+  }
+  .ov-info p { font-size: 0.8rem; color: #6a5a3a; margin: 0; line-height: 1.5; }
+
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .overview-grid { grid-template-columns: 1fr; }
+    header { padding: 2rem 1rem 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">PSKA · Kecamatan Makasar · TP 2025/2026</div>
+  <h1>Bahasa Indonesia<br><em>Kelas 6</em></h1>
+  <p class="header-sub">Ringkasan Materi Lengkap Berdasarkan Kisi-Kisi · Kurikulum Merdeka</p>
+  <div class="header-meta">
+    <span class="meta-pill">50 Butir Soal</span>
+    <span class="meta-pill">11 Topik Materi</span>
+    <span class="meta-pill">PG · PGK · BS · MJ · Isian · Uraian</span>
+  </div>
+</header>
+
+<nav id="mainNav">
+  <button class="nav-btn active" onclick="showTopic('home')">Beranda</button>
+  <button class="nav-btn" onclick="showTopic('t1')">Kalimat Tanya</button>
+  <button class="nav-btn" onclick="showTopic('t2')">Teks Eksplanasi</button>
+  <button class="nav-btn" onclick="showTopic('t3')">Iklan</button>
+  <button class="nav-btn" onclick="showTopic('t4')">Pantun</button>
+  <button class="nav-btn" onclick="showTopic('t5')">Kalimat Efektif</button>
+  <button class="nav-btn" onclick="showTopic('t6')">Laporan Pengamatan</button>
+  <button class="nav-btn" onclick="showTopic('t7')">Pidato</button>
+  <button class="nav-btn" onclick="showTopic('t8')">Majas</button>
+  <button class="nav-btn" onclick="showTopic('t9')">Formulir</button>
+  <button class="nav-btn" onclick="showTopic('t10')">Cerita Fiksi</button>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════════ HOME ════════════════════════════════════════ -->
+<section class="topic-section active" id="home">
+  <div style="margin-bottom:1.5rem;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.4rem;">Selamat Datang 👋</h2>
+    <p style="color:#6a5a3a;font-size:0.95rem;">Klik topik di bawah untuk mempelajari materinya secara lengkap. Semua materi disusun berdasarkan kisi-kisi PSKA Bahasa Indonesia Kelas 6.</p>
+  </div>
+  <div class="overview-grid">
+    <div class="overview-card" onclick="showTopic('t1')"><div class="ov-num" style="color:var(--red)">1</div><div class="ov-info"><h3>Kalimat Tanya</h3><p>Kata tanya, jenis pertanyaan, aspek 5W+1H</p></div></div>
+    <div class="overview-card" onclick="showTopic('t2')"><div class="ov-num" style="color:var(--blue)">2</div><div class="ov-info"><h3>Teks Eksplanasi</h3><p>Ciri, struktur, ringkasan, sebab-akibat</p></div></div>
+    <div class="overview-card" onclick="showTopic('t3')"><div class="ov-num" style="color:var(--green)">3</div><div class="ov-info"><h3>Iklan &amp; Poster</h3><p>Fungsi, informasi, slogan, iklan layanan masyarakat</p></div></div>
+    <div class="overview-card" onclick="showTopic('t4')"><div class="ov-num" style="color:var(--teal)">4</div><div class="ov-info"><h3>Pantun</h3><p>Ciri-ciri, jenis, isi, amanat pantun</p></div></div>
+    <div class="overview-card" onclick="showTopic('t5')"><div class="ov-num" style="color:var(--purple)">5</div><div class="ov-info"><h3>Kalimat Efektif &amp; EYD</h3><p>Syarat kalimat efektif, ejaan, surat undangan</p></div></div>
+    <div class="overview-card" onclick="showTopic('t6')"><div class="ov-num" style="color:var(--rust)">6</div><div class="ov-info"><h3>Laporan Pengamatan</h3><p>Struktur, simpulan, cara menulis laporan</p></div></div>
+    <div class="overview-card" onclick="showTopic('t7')"><div class="ov-num" style="color:var(--blue)">7</div><div class="ov-info"><h3>Pidato</h3><p>Struktur, bagian, tujuan, isi pidato</p></div></div>
+    <div class="overview-card" onclick="showTopic('t8')"><div class="ov-num" style="color:var(--red)">8</div><div class="ov-info"><h3>Majas</h3><p>Personifikasi, metafora, simile, hiperbola, asosiasi</p></div></div>
+    <div class="overview-card" onclick="showTopic('t9')"><div class="ov-num" style="color:var(--gold)">9</div><div class="ov-info"><h3>Formulir</h3><p>Jenis, cara mengisi, bagian-bagian formulir</p></div></div>
+    <div class="overview-card" onclick="showTopic('t10')"><div class="ov-num" style="color:var(--green)">10</div><div class="ov-info"><h3>Cerita Fiksi</h3><p>Unsur intrinsik, amanat, latar, tokoh</p></div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 1: KALIMAT TANYA ════════════════════════ -->
+<section class="topic-section t-merah" id="t1">
+  <div class="topic-header">
+    <div class="topic-number">1</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.1</div>
+      <h2 class="topic-title">Kalimat Tanya &amp; Kata Tanya</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)">
+      <span>📌</span> Pengertian Kalimat Tanya <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Kalimat tanya</strong> adalah kalimat yang digunakan untuk menanyakan sesuatu kepada orang lain. Kalimat tanya ditandai dengan tanda baca tanya <strong>(?)</strong> dan biasanya menggunakan kata tanya.</p>
+      </div>
+      <p>Dalam kegiatan pengumpulan informasi (seperti wawancara, observasi, atau membaca teks), kita perlu mengklasifikasikan informasi ke dalam <strong>aspek 5W + 1H</strong>:</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)">
+      <span>🔤</span> Jenis-Jenis Kata Tanya <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-block-body">
+      <table class="styled-table">
+        <thead><tr><th>Kata Tanya</th><th>Fungsi / Menanyakan</th><th>Contoh Kalimat</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Apa</strong></td><td>Benda, hal, peristiwa</td><td><em>"Apa yang sedang kamu baca?"</em></td></tr>
+          <tr><td><strong>Siapa</strong></td><td>Orang / pelaku</td><td><em>"Siapa yang menemukan teori gravitasi?"</em></td></tr>
+          <tr><td><strong>Di mana / Ke mana / Dari mana</strong></td><td>Tempat</td><td><em>"Di mana habitat orangutan Kalimantan?"</em></td></tr>
+          <tr><td><strong>Kapan / Bilamana</strong></td><td>Waktu</td><td><em>"Kapan peristiwa itu terjadi?"</em></td></tr>
+          <tr><td><strong>Mengapa / Kenapa</strong></td><td>Alasan / sebab</td><td><em>"Mengapa banjir sering terjadi di kota?"</em></td></tr>
+          <tr><td><strong>Bagaimana</strong></td><td>Cara / proses / keadaan</td><td><em>"Bagaimana proses terjadinya hujan?"</em></td></tr>
+          <tr><td><strong>Berapa</strong></td><td>Jumlah / ukuran</td><td><em>"Berapa jumlah pulau di Indonesia?"</em></td></tr>
+          <tr><td><strong>Mana / Yang mana</strong></td><td>Pilihan</td><td><em>"Mana buku yang kamu suka?"</em></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Cara hafal:</strong> 5W = <em>What (Apa), Who (Siapa), Where (Di mana), When (Kapan), Why (Mengapa)</em>. 1H = <em>How (Bagaimana)</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)">
+      <span>📝</span> Menentukan Kata Tanya yang Tepat <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-block-body">
+      <p>Ketika membaca sebuah teks informasi, kita harus mampu menentukan kata tanya yang tepat untuk menggali informasi:</p>
+      <div class="example-box">
+        <div class="ex-label">Contoh Teks</div>
+        <p>Para peneliti melakukan observasi di hutan Kalimantan pada bulan April 2025 untuk mengetahui habitat dan perilaku orangutan Borneo.</p>
+      </div>
+      <ul>
+        <li><strong>Apa</strong> yang dilakukan para peneliti? → Observasi/pengamatan</li>
+        <li><strong>Di mana</strong> observasi dilakukan? → Di hutan Kalimantan</li>
+        <li><strong>Kapan</strong> observasi dilakukan? → Bulan April 2025</li>
+        <li><strong>Mengapa</strong> observasi dilakukan? → Untuk mengetahui habitat dan perilaku orangutan</li>
+        <li><strong>Siapa</strong> yang melakukan observasi? → Para peneliti</li>
+      </ul>
+      <div class="warn-box">
+        <span>⚠️</span>
+        <p>Kata tanya <strong>"mengapa/kenapa"</strong> selalu digunakan untuk menanyakan <em>alasan atau sebab</em>, dan jawabannya biasanya diawali dengan kata <em>"karena"</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)">
+      <span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 1 — Kalimat tanya untuk mengetahui alasan</span>
+        <span class="ind-tag">BS No. 21 — Klasifikasi informasi 5W+1H</span>
+        <span class="ind-tag">MJ No. 31 — Jenis-jenis kata tanya</span>
+        <span class="ind-tag">Isian No. 36 — Kata tanya untuk tempat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 2: TEKS EKSPLANASI ════════════════════════ -->
+<section class="topic-section t-biru" id="t2">
+  <div class="topic-header">
+    <div class="topic-number">2</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.2 &amp; 3.2 (Lanjutan)</div>
+      <h2 class="topic-title">Teks Eksplanasi</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian &amp; Ciri-Ciri <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Teks eksplanasi</strong> adalah teks yang menjelaskan proses terjadinya suatu fenomena atau peristiwa (alam, sosial, budaya) secara ilmiah dan berurutan berdasarkan hubungan sebab-akibat.</p>
+      </div>
+      <p><strong>Ciri-ciri teks eksplanasi:</strong></p>
+      <ul>
+        <li>Berisi penjelasan tentang <em>proses</em> atau <em>sebab-akibat</em> suatu fenomena</li>
+        <li>Menggunakan konjungsi kausalitas: <em>karena, sehingga, oleh karena itu, akibatnya, disebabkan oleh</em></li>
+        <li>Menggunakan konjungsi temporal: <em>pertama, kemudian, setelah itu, akhirnya, lalu</em></li>
+        <li>Bersifat <strong>informatif</strong> dan <strong>ilmiah</strong> (berdasarkan fakta)</li>
+        <li>Menggunakan kata kerja pasif (<em>terjadi, disebabkan, dipengaruhi</em>)</li>
+        <li><strong>Tidak</strong> bersifat persuasif (tidak mengajak/membujuk)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🏗️</span> Struktur Teks Eksplanasi <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <ol class="structure-list">
+        <li><div><div class="struct-name">Pernyataan Umum (Identifikasi Fenomena)</div><div class="struct-desc">Mengenalkan fenomena/topik yang akan dijelaskan. Berisi definisi umum dan gambaran awal.</div></div></li>
+        <li><div><div class="struct-name">Deretan Penjelas (Rangkaian Kejadian)</div><div class="struct-desc">Menjelaskan proses terjadinya fenomena secara urut. Berisi hubungan sebab-akibat yang logis.</div></div></li>
+        <li><div><div class="struct-name">Interpretasi (Ulasan/Kesimpulan)</div><div class="struct-desc">Simpulan atau pendapat penulis tentang fenomena tersebut. Bisa berisi solusi atau saran.</div></div></li>
+      </ol>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p>Urutan struktur wajib diingat: <strong>Pernyataan Umum → Deretan Penjelas → Interpretasi</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🔗</span> Hubungan Sebab-Akibat <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Inti dari teks eksplanasi adalah menjelaskan <strong>mengapa</strong> dan <strong>bagaimana</strong> sesuatu terjadi.</p>
+      <div class="example-box">
+        <div class="ex-label">Contoh Hubungan Sebab-Akibat</div>
+        <p>Hujan lebat turun terus-menerus selama beberapa hari. <strong>Akibatnya</strong>, sungai meluap dan menyebabkan banjir di permukiman warga. <strong>Karena</strong> sistem drainase yang buruk, air tidak dapat mengalir dengan lancar, <strong>sehingga</strong> genangan air semakin tinggi.</p>
+      </div>
+      <table class="styled-table">
+        <thead><tr><th>Kata/Frasa</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td><em>karena, disebabkan oleh, akibat</em></td><td>Menunjukkan penyebab</td></tr>
+          <tr><td><em>sehingga, akibatnya, oleh karena itu</em></td><td>Menunjukkan akibat/hasil</td></tr>
+          <tr><td><em>pertama, kemudian, akhirnya</em></td><td>Menunjukkan urutan proses</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>✂️</span> Cara Meringkas Teks Eksplanasi <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Ringkasan adalah versi singkat dari teks yang memuat <strong>ide pokok</strong> setiap paragraf.</p>
+      <ol>
+        <li>Baca teks keseluruhan untuk memahami isi</li>
+        <li>Temukan <strong>ide pokok</strong> tiap paragraf (kalimat utama)</li>
+        <li>Gabungkan ide pokok menjadi paragraf ringkasan</li>
+        <li>Gunakan kata-kata sendiri, lebih singkat dari teks asli</li>
+        <li>Tidak menambah informasi baru</li>
+      </ol>
+      <div class="warn-box">
+        <span>⚠️</span>
+        <p>Ringkasan yang baik harus memuat <em>fenomena yang dijelaskan</em> + <em>penyebab utamanya</em> + <em>akibat atau kesimpulan</em>. Jangan hanya menyalin satu kalimat saja.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 2 — Ringkasan teks eksplanasi</span>
+        <span class="ind-tag">PG No. 6 — Hubungan sebab-akibat</span>
+        <span class="ind-tag">PGK No. 11 — Informasi tersurat</span>
+        <span class="ind-tag">PGK No. 16 — Informasi sesuai isi</span>
+        <span class="ind-tag">BS No. 22 — Meringkas fenomena &amp; penyebab</span>
+        <span class="ind-tag">BS No. 26 — Proses ilmiah dalam teks</span>
+        <span class="ind-tag">MJ No. 33 — Jenis wacana</span>
+        <span class="ind-tag">Isian No. 37 — Ringkasan isi teks</span>
+        <span class="ind-tag">Isian No. 41 — Penyebab fenomena</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 3: IKLAN ════════════════════════ -->
+<section class="topic-section t-hijau" id="t3">
+  <div class="topic-header">
+    <div class="topic-number">3</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.3</div>
+      <h2 class="topic-title">Iklan, Poster &amp; Slogan</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian Iklan <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Iklan</strong> adalah pemberitahuan kepada khalayak umum tentang barang atau jasa, kegiatan, atau informasi yang disebarluaskan melalui berbagai media dengan tujuan tertentu.</p>
+      </div>
+      <p><strong>Tujuan iklan:</strong></p>
+      <ul>
+        <li><strong>Iklan komersial:</strong> mempromosikan produk/jasa untuk mendapatkan keuntungan</li>
+        <li><strong>Iklan layanan masyarakat:</strong> menyampaikan pesan sosial demi kepentingan umum (tidak bertujuan komersial)</li>
+        <li><strong>Pengumuman:</strong> memberitahukan suatu informasi/kegiatan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🧩</span> Komponen Iklan &amp; Poster <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <table class="styled-table">
+        <thead><tr><th>Komponen</th><th>Penjelasan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Judul/Headline</strong></td><td>Kalimat utama yang menarik perhatian pertama kali</td></tr>
+          <tr><td><strong>Slogan</strong></td><td>Kalimat singkat, padat, mudah diingat yang mencerminkan identitas produk/pesan</td></tr>
+          <tr><td><strong>Ilustrasi/Visual</strong></td><td>Gambar atau foto yang mendukung pesan iklan</td></tr>
+          <tr><td><strong>Isi/Body Copy</strong></td><td>Penjelasan produk, informasi detail, keunggulan</td></tr>
+          <tr><td><strong>Nama &amp; Kontak</strong></td><td>Identitas pengirim pesan iklan</td></tr>
+          <tr><td><strong>Ajakan (Call to Action)</strong></td><td>Kalimat yang mengajak audiens bertindak: "Hubungi sekarang!", "Daftar segera!"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>💬</span> Slogan &amp; Daya Tarik Emosional <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi Slogan</div>
+        <p><strong>Slogan</strong> adalah kalimat pendek yang mudah diingat, diulang-ulang, dan digunakan untuk memperkuat identitas atau pesan dari suatu produk/gerakan.</p>
+      </div>
+      <p><strong>Fungsi slogan sebagai daya tarik emosional:</strong></p>
+      <ul>
+        <li>Membuat audiens merasa <em>terhubung</em> secara emosional dengan produk/pesan</li>
+        <li>Meyakinkan audiens melalui kata-kata yang kuat dan berkesan</li>
+        <li>Mudah diingat sehingga selalu teringat saat butuh produk tersebut</li>
+      </ul>
+      <div class="example-box">
+        <div class="ex-label">Contoh Slogan Terkenal</div>
+        <p>"Hemat pangkal kaya" (pesan nabung) · "Buanglah sampah pada tempatnya" (kebersihan) · "Ayo makan buah dan sayur setiap hari" (kesehatan)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🔍</span> Menganalisis Informasi Iklan <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Saat menganalisis iklan, perhatikan:</p>
+      <ul>
+        <li><strong>Produk/jasa</strong> apa yang ditawarkan</li>
+        <li><strong>Keunggulan</strong> apa yang diklaim</li>
+        <li>Informasi apa yang <strong>ada</strong> dan <strong>tidak ada</strong> dalam iklan</li>
+        <li>Apakah iklan tersebut <strong>masuk akal</strong> atau melebih-lebihkan</li>
+        <li>Siapa <strong>target audiens</strong> iklan tersebut</li>
+      </ul>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p>Soal sering menanyakan: "Informasi yang <em>tidak terdapat</em> dalam iklan." Baca semua pilihan dan cocokkan dengan isi iklan secara cermat.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 3 — Informasi dalam iklan</span>
+        <span class="ind-tag">PGK No. 12 — Informasi dari poster layanan masyarakat</span>
+        <span class="ind-tag">BS No. 23 — Fungsi slogan daya tarik emosional</span>
+        <span class="ind-tag">Isian No. 38 — Keunggulan produk dalam iklan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 4: PANTUN ════════════════════════ -->
+<section class="topic-section t-teal" id="t4">
+  <div class="topic-header">
+    <div class="topic-number">4</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.4</div>
+      <h2 class="topic-title">Pantun</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian &amp; Ciri-Ciri Pantun <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Pantun</strong> adalah salah satu jenis puisi lama Melayu yang memiliki struktur baku dengan sampiran dan isi, serta digunakan untuk menyampaikan pesan, nasihat, atau ungkapan perasaan secara tidak langsung.</p>
+      </div>
+      <p><strong>Ciri-ciri pantun:</strong></p>
+      <ul>
+        <li>Terdiri dari <strong>4 baris</strong> dalam satu bait</li>
+        <li>Baris 1–2 = <strong>sampiran</strong> (tidak berhubungan langsung dengan isi)</li>
+        <li>Baris 3–4 = <strong>isi</strong> (pesan atau maksud yang ingin disampaikan)</li>
+        <li>Bersajak <strong>a-b-a-b</strong> (baris 1 bersajak dengan baris 3, baris 2 bersajak dengan baris 4)</li>
+        <li>Setiap baris terdiri dari <strong>8–12 suku kata</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🎭</span> Jenis-Jenis Pantun <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <table class="styled-table">
+        <thead><tr><th>Jenis</th><th>Isi</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pantun Nasihat</strong></td><td>Pesan moral atau ajaran kebaikan</td><td><em>"Rajin belajar jangan ditunda / Agar cita-citamu tercapai"</em></td></tr>
+          <tr><td><strong>Pantun Jenaka</strong></td><td>Humor, menghibur</td><td><em>"Pergi ke pasar beli semangka / Tertawa terpingkal liat kelakuannya"</em></td></tr>
+          <tr><td><strong>Pantun Teka-Teki</strong></td><td>Pertanyaan berupa teka-teki</td><td><em>"Apa yang berlubang tapi tidak kosong?"</em></td></tr>
+          <tr><td><strong>Pantun Perasaan/Cinta</strong></td><td>Ungkapan perasaan</td><td>Mengungkapkan rasa suka atau rindu</td></tr>
+          <tr><td><strong>Pantun Agama</strong></td><td>Ajaran agama dan ketaatan</td><td>Pesan tentang ibadah dan syukur</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>💡</span> Cara Menentukan Amanat Pantun <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Amanat adalah <strong>pesan moral</strong> yang ingin disampaikan penulis melalui pantun. Untuk menemukan amanat:</p>
+      <ol>
+        <li>Fokus pada <strong>bagian isi</strong> (baris 3 dan 4)</li>
+        <li>Pahami makna kalimat pada baris 3–4 secara keseluruhan</li>
+        <li>Hubungkan dengan nilai-nilai kehidupan (jujur, rajin, sopan, dll.)</li>
+      </ol>
+      <div class="verse-box">
+        <div class="verse-label">Contoh Pantun Nasihat</div>
+        <span class="verse-line">Buah mangga buah cempedak, <em>(sampiran)</em></span>
+        <span class="verse-line">Dibawa pulang dari kebun bibi. <em>(sampiran)</em></span>
+        <span class="verse-line">Kalau kamu rajin belajar dan giat bekerja, <em>(isi)</em></span>
+        <span class="verse-line">Pastilah kamu meraih prestasi. <em>(isi)</em></span>
+      </div>
+      <p><strong>Amanat:</strong> Kita harus rajin belajar dan bekerja keras agar dapat meraih prestasi yang membanggakan.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 4 — Amanat pantun</span>
+        <span class="ind-tag">PGK No. 13 — Isi dan amanat pantun</span>
+        <span class="ind-tag">MJ No. 32 — Amanat pantun nasihat</span>
+        <span class="ind-tag">Isian No. 45 — Amanat pantun nasihat</span>
+        <span class="ind-tag">Uraian No. 46 — Ciri-ciri pantun sesuai tabel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 5: KALIMAT EFEKTIF ════════════════════════ -->
+<section class="topic-section t-ungu" id="t5">
+  <div class="topic-header">
+    <div class="topic-number">5</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.5</div>
+      <h2 class="topic-title">Kalimat Efektif &amp; Ejaan dalam Surat Undangan</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian Kalimat Efektif <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Kalimat efektif</strong> adalah kalimat yang dapat menyampaikan gagasan, informasi, atau pesan secara tepat, jelas, dan tidak bertele-tele sesuai dengan kaidah bahasa Indonesia yang benar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>✅</span> Syarat Kalimat Efektif <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <table class="styled-table">
+        <thead><tr><th>Syarat</th><th>Penjelasan</th><th>Contoh Kesalahan → Perbaikan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kesepadanan</strong></td><td>Ada subjek dan predikat yang jelas</td><td><em>"Bagi siswa yang hadir..." → "Siswa yang hadir..."</em></td></tr>
+          <tr><td><strong>Kehematan</strong></td><td>Tidak menggunakan kata mubazir/berlebihan</td><td><em>"Para siswa-siswa" → "Para siswa" atau "Siswa-siswa"</em></td></tr>
+          <tr><td><strong>Keparalelan</strong></td><td>Bentuk kata yang digunakan sejajar</td><td><em>"membaca, menulis, dan bernyanyi"</em> (semua kata kerja)</td></tr>
+          <tr><td><strong>Ketegasan</strong></td><td>Penekanan pada bagian penting kalimat</td><td>Gunakan urutan kata yang logis</td></tr>
+          <tr><td><strong>Kelogisan</strong></td><td>Masuk akal dan tidak kontradiksi</td><td><em>"Kepada Bapak Kepala Sekolah, kami persilakan." (bukan "kami minta")</em></td></tr>
+          <tr><td><strong>Kepaduan</strong></td><td>Makna kalimat utuh dan tidak ambigu</td><td>Hindari kata yang bermakna ganda</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🔧</span> Kata Mubazir yang Sering Muncul <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Kata mubazir adalah kata yang <strong>tidak perlu</strong> karena maknanya sudah terwakili kata lain:</p>
+      <table class="styled-table">
+        <thead><tr><th>Kalimat Tidak Efektif</th><th>Perbaikan</th><th>Alasan</th></tr></thead>
+        <tbody>
+          <tr><td>para siswa-siswa</td><td>para siswa / siswa-siswa</td><td>"para" sudah berarti jamak</td></tr>
+          <tr><td>saling tolong-menolong</td><td>saling menolong / tolong-menolong</td><td>"saling" sudah berarti timbal balik</td></tr>
+          <tr><td>agar supaya</td><td>agar / supaya</td><td>dua konjungsi bermakna sama</td></tr>
+          <tr><td>adalah merupakan</td><td>adalah / merupakan</td><td>dua kata bermakna sama</td></tr>
+          <tr><td>disebabkan karena</td><td>disebabkan oleh / karena</td><td>makna dobel</td></tr>
+          <tr><td>sangat amat</td><td>sangat / amat</td><td>kata penguat dobel</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>✉️</span> Ejaan dalam Surat Undangan <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Dalam surat undangan resmi, ejaan yang tepat sangat penting:</p>
+      <ul>
+        <li><strong>Huruf kapital</strong> pada nama orang, nama tempat, nama jabatan sebagai sapaan</li>
+        <li><strong>Tanda koma (,)</strong> setelah salam pembuka: <em>"Dengan hormat,"</em></li>
+        <li><strong>Tanda titik (.)</strong> pada singkatan gelar: <em>S.Pd., M.M.</em></li>
+        <li>Penulisan <strong>tanggal</strong>: nama hari kapital, nama bulan kapital (<em>Senin, 17 Mei 2026</em>)</li>
+        <li>Penulisan pukul: <em>pukul 09.00 WIB</em> (bukan "jam 9")</li>
+      </ul>
+      <div class="example-box">
+        <div class="ex-label">Contoh Kalimat Efektif dalam Surat Undangan</div>
+        <p>❌ <em>"Kami mengharapkan kehadiran Bapak/Ibu sekalian untuk bisa hadir dalam acara tersebut."</em><br>
+        ✅ <em>"Kami mengharapkan kehadiran Bapak/Ibu dalam acara tersebut."</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PGK No. 14 — Kalimat efektif dalam surat undangan</span>
+        <span class="ind-tag">BS No. 24 — Struktur kalimat &amp; ejaan dalam undangan resmi</span>
+        <span class="ind-tag">Isian No. 39 — Kata mubazir yang harus dihilangkan</span>
+        <span class="ind-tag">Uraian No. 47 — Menemukan &amp; memperbaiki kalimat tidak efektif</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 6: LAPORAN PENGAMATAN ════════════════════════ -->
+<section class="topic-section t-emas" id="t6">
+  <div class="topic-header">
+    <div class="topic-number">6</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.1 (Lanjutan)</div>
+      <h2 class="topic-title">Laporan Hasil Pengamatan</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian &amp; Tujuan <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Laporan hasil pengamatan</strong> adalah teks yang menyajikan hasil kegiatan mengamati suatu objek, fenomena, atau kegiatan secara sistematis berdasarkan fakta yang dilihat langsung.</p>
+      </div>
+      <p><strong>Tujuan laporan pengamatan:</strong> mendokumentasikan, melaporkan, dan menyebarkan informasi tentang hasil pengamatan secara objektif dan ilmiah.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🏗️</span> Struktur Laporan Pengamatan <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <ol class="structure-list">
+        <li><div><div class="struct-name">Pendahuluan</div><div class="struct-desc">Latar belakang pengamatan, tujuan, waktu &amp; tempat, dan metode pengamatan</div></div></li>
+        <li><div><div class="struct-name">Hasil Pengamatan</div><div class="struct-desc">Data dan fakta yang diperoleh selama pengamatan (bisa berupa tabel, daftar, deskripsi)</div></div></li>
+        <li><div><div class="struct-name">Pembahasan</div><div class="struct-desc">Analisis terhadap hasil pengamatan, keterkaitan antar fakta</div></div></li>
+        <li><div><div class="struct-name">Simpulan</div><div class="struct-desc">Kesimpulan keseluruhan yang menjawab tujuan pengamatan</div></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>💡</span> Cara Menarik Simpulan <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Simpulan yang baik harus:</p>
+      <ul>
+        <li>Mencakup <strong>semua informasi penting</strong> dari teks/data laporan</li>
+        <li>Menjawab <strong>tujuan</strong> pengamatan yang disebutkan di awal</li>
+        <li>Tidak mengandung informasi baru yang belum ada di teks</li>
+        <li>Menggunakan bahasa yang <strong>singkat dan jelas</strong></li>
+      </ul>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p>Simpulan yang baik biasanya dimulai dengan: <em>"Berdasarkan hasil pengamatan, dapat disimpulkan bahwa..."</em> atau <em>"Dari data di atas, terlihat bahwa..."</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 5 — Simpulan informasi penting teks laporan</span>
+        <span class="ind-tag">PGK No. 15 — Analisis informasi dari laporan pengamatan</span>
+        <span class="ind-tag">BS No. 25 — Menyimpulkan informasi utama</span>
+        <span class="ind-tag">Isian No. 40 — Simpulan kondisi objek dari data laporan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 7: PIDATO ════════════════════════ -->
+<section class="topic-section t-biru" id="t7">
+  <div class="topic-header">
+    <div class="topic-number">7</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.3</div>
+      <h2 class="topic-title">Teks Pidato</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian &amp; Jenis Pidato <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Pidato</strong> adalah penyampaian gagasan, informasi, atau perasaan secara lisan di hadapan banyak orang dengan tujuan tertentu.</p>
+      </div>
+      <table class="styled-table">
+        <thead><tr><th>Jenis Pidato</th><th>Tujuan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Informatif</strong></td><td>Menyampaikan informasi/pengetahuan</td></tr>
+          <tr><td><strong>Persuasif</strong></td><td>Mengajak/memengaruhi pendengar melakukan sesuatu</td></tr>
+          <tr><td><strong>Rekreatif</strong></td><td>Menghibur pendengar</td></tr>
+          <tr><td><strong>Argumentatif</strong></td><td>Mempertahankan pendapat dengan argumen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🏗️</span> Bagian-Bagian Pidato <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <ol class="structure-list">
+        <li><div><div class="struct-name">Salam Pembuka</div><div class="struct-desc">"Assalamu'alaikum Wr. Wb." / "Selamat pagi, hadirin yang terhormat…"</div></div></li>
+        <li><div><div class="struct-name">Ucapan Syukur &amp; Salam Hormat</div><div class="struct-desc">Puji syukur kepada Tuhan + sapaan kepada hadirin secara berurutan dari yang tertinggi jabatannya</div></div></li>
+        <li><div><div class="struct-name">Pendahuluan</div><div class="struct-desc">Pengenalan topik dan tujuan pidato; boleh berisi fakta menarik atau pertanyaan pembuka</div></div></li>
+        <li><div><div class="struct-name">Isi Pidato</div><div class="struct-desc">Penyampaian pesan utama dengan argumen, contoh, atau data yang mendukung</div></div></li>
+        <li><div><div class="struct-name">Penutup</div><div class="struct-desc">Simpulan + harapan/ajakan + permohonan maaf jika ada kekurangan</div></div></li>
+        <li><div><div class="struct-name">Salam Penutup</div><div class="struct-desc">"Wassalamu'alaikum Wr. Wb." / "Sekian dan terima kasih."</div></div></li>
+      </ol>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Cara menentukan tujuan utama pidato:</strong> Perhatikan tema/topik yang paling banyak dibahas dalam bagian ISI pidato.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🔤</span> Kaidah Kebahasaan Pidato <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <ul>
+        <li><strong>Kata sapaan:</strong> "Hadirin yang terhormat," "Bapak/Ibu yang saya hormati,"</li>
+        <li><strong>Kalimat ajakan:</strong> "Marilah kita...", "Ayo kita...", "Bersama-sama kita..."</li>
+        <li><strong>Kalimat persuasif:</strong> mengajak pendengar bertindak atau berpendapat</li>
+        <li><strong>Bahasa formal/baku:</strong> tidak menggunakan kata gaul atau tidak baku</li>
+        <li><strong>Kata ganti orang:</strong> "saya" (sendiri), "kami" (mewakili kelompok/institusi)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 7 — Tujuan utama pidato</span>
+        <span class="ind-tag">PGK No. 17 — Tema pidato</span>
+        <span class="ind-tag">BS No. 27 — Pesan utama pidato</span>
+        <span class="ind-tag">MJ No. 34 — Isi pidato</span>
+        <span class="ind-tag">Isian No. 42 — Isi/pesan utama pidato</span>
+        <span class="ind-tag">Uraian No. 48 — Bagian-bagian pidato</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 8: MAJAS ════════════════════════ -->
+<section class="topic-section t-merah" id="t8">
+  <div class="topic-header">
+    <div class="topic-number">8</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.4</div>
+      <h2 class="topic-title">Majas (Gaya Bahasa)</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian Majas <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Majas</strong> adalah gaya bahasa yang digunakan untuk memperindah atau mempertegas ungkapan dalam karya sastra maupun tulisan sehari-hari, sehingga pesan yang disampaikan menjadi lebih hidup dan berkesan.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🎨</span> Jenis-Jenis Majas &amp; Contoh <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <table class="styled-table">
+        <thead><tr><th>Majas</th><th>Pengertian</th><th>Kata Kunci</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Personifikasi</strong></td>
+            <td>Memberi sifat/perilaku manusia pada benda mati, hewan, atau alam</td>
+            <td>Benda mati + kata kerja manusia</td>
+            <td><em>"Angin berbisik lembut" / "Matahari tersenyum cerah"</em></td>
+          </tr>
+          <tr>
+            <td><strong>Metafora</strong></td>
+            <td>Perbandingan langsung tanpa kata pembanding (bukan "seperti/bagaikan")</td>
+            <td>A adalah B (langsung)</td>
+            <td><em>"Dia adalah bintang kelas" / "Kau adalah pelita hidupku"</em></td>
+          </tr>
+          <tr>
+            <td><strong>Simile</strong></td>
+            <td>Perbandingan dua hal menggunakan kata pembanding</td>
+            <td>seperti, bagaikan, bagai, laksana, seumpama</td>
+            <td><em>"Senyumnya seperti bunga mekar" / "Kuat bagaikan baja"</em></td>
+          </tr>
+          <tr>
+            <td><strong>Asosiasi</strong></td>
+            <td>Membandingkan dua hal berbeda yang memiliki kesamaan sifat (hampir sama dengan simile)</td>
+            <td>seperti, bagaikan</td>
+            <td><em>"Wajahnya bagaikan bulan purnama" / "Larinya seperti angin"</em></td>
+          </tr>
+          <tr>
+            <td><strong>Hiperbola</strong></td>
+            <td>Melebih-lebihkan kenyataan untuk memberikan penekanan</td>
+            <td>Berlebihan secara logika</td>
+            <td><em>"Suaranya membelah langit" / "Sudah ribuan kali kubilang"</em></td>
+          </tr>
+          <tr>
+            <td><strong>Litotes</strong></td>
+            <td>Merendahkan diri padahal kenyataannya lebih dari itu</td>
+            <td>Merendahkan diri</td>
+            <td><em>"Silakan mampir ke gubuk kami" (padahal rumah besar)</em></td>
+          </tr>
+          <tr>
+            <td><strong>Eufemisme</strong></td>
+            <td>Mengganti ungkapan kasar dengan yang lebih halus</td>
+            <td>Penghalusan kata</td>
+            <td><em>"Meninggal dunia" (bukan mati) / "Kurang mampu" (bukan miskin)</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🔍</span> Cara Membedakan Majas yang Sering Tertukar <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-card-head">Personifikasi</div>
+          <div class="compare-card-body">
+            <ul>
+              <li>Subjek = benda mati / alam</li>
+              <li>Diberikan sifat atau tindakan manusia</li>
+              <li>Contoh: <em>"Pohon-pohon bergoyang gembira"</em></li>
+              <li>Kunci: apakah benda mati melakukan sesuatu seperti manusia?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="compare-card">
+          <div class="compare-card-head">Metafora</div>
+          <div class="compare-card-body">
+            <ul>
+              <li>Menyebut sesuatu dengan nama lain secara langsung</li>
+              <li>Tidak menggunakan kata "seperti/bagaikan"</li>
+              <li>Contoh: <em>"Ia adalah sang singa di lapangan"</em></li>
+              <li>Kunci: perbandingan langsung tanpa kata pembanding</li>
+            </ul>
+          </div>
+        </div>
+        <div class="compare-card">
+          <div class="compare-card-head">Simile / Asosiasi</div>
+          <div class="compare-card-body">
+            <ul>
+              <li>Perbandingan menggunakan kata pembanding</li>
+              <li>Kata kunci: <em>seperti, bagaikan, bagai, laksana</em></li>
+              <li>Contoh: <em>"Matanya seperti bintang di langit"</em></li>
+              <li>Kunci: ada kata pembanding eksplisit</li>
+            </ul>
+          </div>
+        </div>
+        <div class="compare-card">
+          <div class="compare-card-head">Hiperbola</div>
+          <div class="compare-card-body">
+            <ul>
+              <li>Pernyataan yang berlebihan secara logika</li>
+              <li>Tidak mungkin terjadi secara nyata</li>
+              <li>Contoh: <em>"Badanku hancur lebur kelelahan"</em></li>
+              <li>Kunci: apakah secara logika berlebihan?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 8 — Personifikasi vs Metafora</span>
+        <span class="ind-tag">PGK No. 18 — Asosiasi, Hiperbola, Metafora, Personifikasi</span>
+        <span class="ind-tag">BS No. 28 — Simile vs Personifikasi</span>
+        <span class="ind-tag">MJ No. 35 — Jenis majas dari contoh kalimat</span>
+        <span class="ind-tag">Isian No. 43 — Identifikasi jenis majas</span>
+        <span class="ind-tag">Uraian No. 49 — Menemukan &amp; menghubungkan jenis majas dalam wacana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 9: FORMULIR ════════════════════════ -->
+<section class="topic-section t-emas" id="t9">
+  <div class="topic-header">
+    <div class="topic-number">9</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.5</div>
+      <h2 class="topic-title">Teks Formulir</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian &amp; Fungsi Formulir <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Formulir</strong> adalah lembar kertas atau dokumen yang berisi kolom-kolom yang harus diisi dengan data/informasi tertentu sesuai kebutuhan dan petunjuk yang tersedia.</p>
+      </div>
+      <p><strong>Fungsi formulir:</strong> mengumpulkan data secara sistematis, memudahkan proses administrasi, dan menyimpan informasi secara terstruktur.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📄</span> Jenis-Jenis Formulir <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <table class="styled-table">
+        <thead><tr><th>Jenis Formulir</th><th>Keterangan</th><th>Contoh Kolom Isi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Formulir Pendaftaran</strong></td><td>Untuk mendaftar ke sekolah, organisasi, atau kegiatan</td><td>Nama, TTL, alamat, asal sekolah</td></tr>
+          <tr><td><strong>Kartu Anggota</strong></td><td>Untuk menjadi anggota suatu organisasi/perpustakaan</td><td>Nama, NIK, foto, tanda tangan</td></tr>
+          <tr><td><strong>Daftar Riwayat Hidup (CV)</strong></td><td>Berisi riwayat pendidikan, pengalaman, prestasi</td><td>Nama, pendidikan, pengalaman kerja</td></tr>
+          <tr><td><strong>Formulir Transfer/Pengiriman Uang</strong></td><td>Untuk transaksi keuangan di bank/kantor pos</td><td>Nama pengirim, penerima, nominal, rekening</td></tr>
+          <tr><td><strong>Formulir Wesel Pos</strong></td><td>Pengiriman uang melalui kantor pos</td><td>Nama, alamat, jumlah uang</td></tr>
+          <tr><td><strong>Formulir Kesehatan</strong></td><td>Data kesehatan pasien</td><td>Nama, usia, keluhan, riwayat penyakit</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>✍️</span> Cara Mengisi Formulir dengan Benar <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <ul>
+        <li>Baca seluruh petunjuk pengisian terlebih dahulu</li>
+        <li>Isi dengan huruf cetak/kapital jika diminta</li>
+        <li>Isikan data sesuai <strong>identitas asli</strong> (KK, KTP, akta lahir)</li>
+        <li>Jangan melewatkan kolom yang wajib diisi (*)</li>
+        <li>Gunakan tanda centang (✓) atau silang (×) sesuai petunjuk</li>
+        <li>Pastikan data yang diisi <strong>konsisten</strong> di semua bagian</li>
+      </ul>
+      <div class="example-box">
+        <div class="ex-label">Contoh Kolom &amp; Cara Isi</div>
+        <p><strong>Nama Lengkap:</strong> BUDI SANTOSO (huruf kapital)<br>
+        <strong>Tempat, Tanggal Lahir:</strong> Jakarta, 15 Agustus 2013<br>
+        <strong>Jenis Kelamin:</strong> ☑ Laki-laki &nbsp; ☐ Perempuan<br>
+        <strong>Alamat:</strong> Jl. Mawar No. 5, Cipayung, Jakarta Timur</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 9 — Pengisian formulir sesuai data</span>
+        <span class="ind-tag">PGK No. 19 — Isi formulir sesuai teks bacaan</span>
+        <span class="ind-tag">BS No. 29 — Isi formulir transaksi keuangan</span>
+        <span class="ind-tag">Isian No. 44 — Kolom formulir yang tepat untuk data diri</span>
+        <span class="ind-tag">Uraian No. 50 — Jenis-jenis formulir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ TOPIK 10: CERITA FIKSI ════════════════════════ -->
+<section class="topic-section t-hijau" id="t10">
+  <div class="topic-header">
+    <div class="topic-number">10</div>
+    <div class="topic-title-block">
+      <div class="topic-label">Tujuan Pembelajaran 3.6</div>
+      <h2 class="topic-title">Cerita Fiksi: Unsur Intrinsik</h2>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📌</span> Pengertian Cerita Fiksi <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="def-box">
+        <div class="def-label">Definisi</div>
+        <p><strong>Cerita fiksi</strong> adalah karya sastra berbentuk prosa yang isinya bersumber dari imajinasi pengarang, meskipun bisa terinspirasi dari kejadian nyata. Contoh: cerpen, dongeng, novel, fabel, legenda.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🧩</span> Unsur Intrinsik Cerita Fiksi <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <table class="styled-table">
+        <thead><tr><th>Unsur</th><th>Penjelasan</th><th>Cara Identifikasi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tema</strong></td><td>Gagasan pokok atau inti cerita</td><td>Tanya: "Cerita ini tentang apa secara keseluruhan?"</td></tr>
+          <tr><td><strong>Tokoh</strong></td><td>Pelaku cerita (protagonis, antagonis, tritagonis)</td><td>Siapa yang melakukan atau mengalami kejadian?</td></tr>
+          <tr><td><strong>Penokohan</strong></td><td>Sifat/watak tokoh dan cara penulis menggambarkannya</td><td>Perhatikan ucapan, tindakan, dan tanggapan tokoh</td></tr>
+          <tr><td><strong>Alur / Plot</strong></td><td>Rangkaian peristiwa cerita</td><td>Perkenalan → Konflik → Klimaks → Penyelesaian</td></tr>
+          <tr><td><strong>Latar Tempat</strong></td><td>Tempat peristiwa terjadi</td><td>Cari keterangan tempat: di mana, di dalam, di luar</td></tr>
+          <tr><td><strong>Latar Waktu</strong></td><td>Waktu peristiwa terjadi</td><td>Cari keterangan waktu: pagi, sore, saat itu, dll.</td></tr>
+          <tr><td><strong>Latar Suasana</strong></td><td>Kondisi/atmosfer cerita</td><td>Menegangkan, mengharukan, menyenangkan, dll.</td></tr>
+          <tr><td><strong>Sudut Pandang</strong></td><td>Cara penulis menceritakan cerita</td><td>"Aku" = orang pertama. "Dia/Ia/Nama tokoh" = orang ketiga</td></tr>
+          <tr><td><strong>Amanat</strong></td><td>Pesan moral yang ingin disampaikan</td><td>Perhatikan akhir cerita dan konflik yang diselesaikan</td></tr>
+          <tr><td><strong>Gaya Bahasa</strong></td><td>Cara pengarang menggunakan bahasa</td><td>Penggunaan majas, diksi, dan ungkapan</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>🔗</span> Mengaitkan Peristiwa Tokoh dengan Pengalaman Pribadi <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <p>Soal sering meminta untuk mengaitkan peristiwa yang dialami tokoh dengan pengalaman pribadi. Caranya:</p>
+      <ol>
+        <li>Identifikasi <strong>peristiwa atau konflik</strong> yang dialami tokoh dalam cerita</li>
+        <li>Temukan <strong>nilai/pelajaran</strong> dari cara tokoh menghadapi konflik</li>
+        <li>Hubungkan dengan situasi serupa yang mungkin terjadi dalam kehidupan nyata</li>
+        <li>Ungkapkan bagaimana nilai tersebut relevan dengan <strong>pengalaman pembaca</strong></li>
+      </ol>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Cara menentukan amanat:</strong> Perhatikan apa yang dilakukan tokoh protagonis di akhir cerita. Nilai positif dari tindakannya = amanat cerita.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-block-header" onclick="toggleBlock(this)"><span>📋</span> Indikator Soal yang Diuji <span class="toggle-icon">▼</span></div>
+    <div class="section-block-body">
+      <div class="indicator-list">
+        <span class="ind-tag">PG No. 10 — Amanat cerita pendek</span>
+        <span class="ind-tag">PGK No. 20 — Latar tempat &amp; latar waktu</span>
+        <span class="ind-tag">BS No. 30 — Mengaitkan peristiwa tokoh &amp; pengalaman pribadi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function showTopic(id) {
+  document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = {home:0,t1:1,t2:2,t3:3,t4:4,t5:5,t6:6,t7:7,t8:8,t9:9,t10:10};
+  if (map[id] !== undefined) btns[map[id]].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleBlock(header) {
+  header.parentElement.classList.toggle('collapsed');
+}
+</script>
+</body>
+</html>
